@@ -37,10 +37,7 @@
 
                     @if($item['image'])
 
-                        <img
-                            src="{{ asset('storage/' . $item['image']) }}"
-                            width="80"
-                        >
+                        <img src="{{ asset('storage/' . $item['image']) }}" width="80">
 
                     @endif
 
@@ -56,22 +53,11 @@
 
                 <td>
 
-                    <form
-                        action="{{ route('cart.update', $item['id']) }}"
-                        method="POST"
-                        class="d-flex"
-                    >
+                    <form action="{{ route('cart.update', $item['id']) }}" method="POST" class="d-flex">
 
                         @csrf
 
-                        <input
-                            type="number"
-                            name="quantity"
-                            value="{{ $item['quantity'] }}"
-                            min="1"
-                            class="form-control me-2"
-                            style="width: 100px;"
-                        >
+                        <input type="number" name="quantity" value="{{ $item['quantity'] }}" onchange="this.form.submit()" min="1" class="form-control me-2" style="width: 100px;">
 
                         <button class="btn btn-primary">
                             Update
@@ -87,10 +73,7 @@
 
                 <td>
 
-                    <form
-                        action="{{ route('cart.remove', $item['id']) }}"
-                        method="POST"
-                    >
+                    <form action="{{ route('cart.remove', $item['id']) }}" method="POST">
 
                         @csrf
 

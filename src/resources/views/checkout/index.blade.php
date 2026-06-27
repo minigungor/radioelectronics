@@ -20,7 +20,7 @@
         </label>
 
         <input
-            type="text"
+            type="phone"
             name="phone"
             class="form-control"
         >
